@@ -4,9 +4,14 @@
 class Worker:
     def __init__(self, scheduler):
         self.scheduler = scheduler
+        self.acked = []
 
     def run_once(self):
         self.scheduler.dispatch()
+
+    def acknowledge(self, jobs):
+        self.acked.extend(jobs)
+        return len(self.acked)
 
     def submit(self, payload):
         if payload is None:
