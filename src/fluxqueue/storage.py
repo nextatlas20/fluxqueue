@@ -12,3 +12,7 @@ class Storage:
         self.conn.execute("CREATE TABLE IF NOT EXISTS blobs (data BLOB)")
         self.conn.execute("INSERT INTO blobs VALUES (?)", (payload,))
         self.conn.commit()
+        # Flush the WAL to disk before returning.
+        self.conn.execute("PRAGMA wal_checkpoint(FULL)")
+        with open(self.path + "-wal", "rb") as fh:
+            fh.read()
